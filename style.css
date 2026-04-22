@@ -1,0 +1,538 @@
+/* Reseteo básico y variables */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--home-bg);
+}
+
+:root {
+    --pyw-primary: #009688;
+    --pyw-primary-dark: #00796b;
+    --pyw-secondary: #008b96;
+    --home-bg: #f4f6f8;
+    --home-card-bg: #ffffff;
+    --home-text: #333333;
+    --home-text-light: #555555;
+    --home-border: rgba(0,0,0,0.05);
+    --home-shadow-sm: 0 4px 6px rgba(0,0,0,0.05);
+    --home-shadow-md: 0 10px 25px rgba(0,0,0,0.1);
+    --home-shadow-lg: 0 20px 40px rgba(0,150,136,0.15);
+    --border-radius: 16px;
+    --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+html.dark-mode body {
+    --home-bg: #0f171e;
+    --home-card-bg: #1a252f;
+    --home-text: #f5f6fa;
+    --home-text-light: #a4b0be;
+    --home-border: rgba(255,255,255,0.05);
+    --home-shadow-sm: 0 4px 6px rgba(0,0,0,0.3);
+    --home-shadow-md: 0 10px 25px rgba(0,0,0,0.5);
+    --home-shadow-lg: 0 20px 40px rgba(0,150,136,0.2);
+}
+
+.pyw-dashboard-wrapper {
+    font-family: 'Poppins', sans-serif;
+    color: var(--home-text);
+    background-color: var(--home-bg);
+    padding: 30px;
+    transition: background-color 0.4s ease, color 0.4s ease;
+    min-height: 100vh;
+}
+
+/* Hero Section */
+.pyw-hero {
+    background: linear-gradient(135deg, var(--pyw-secondary) 0%, #1a252f 100%);
+    border-radius: var(--border-radius);
+    padding: 60px 40px;
+    color: #ffffff;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+    box-shadow: var(--home-shadow-md);
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s ease, box-shadow 0.4s ease, border 0.4s ease;
+    border: 1px solid transparent;
+}
+
+.pyw-hero::after {
+    content: '\f21c';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    right: -5%;
+    bottom: -20%;
+    font-size: 25rem;
+    color: rgba(255,255,255,0.03);
+    transform: rotate(-15deg);
+    pointer-events: none;
+}
+
+.pyw-hero-content {
+    max-width: 600px;
+    z-index: 1;
+}
+
+.pyw-hero-content h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: #ffffff;
+}
+
+.pyw-hero-content h1 span {
+    color: var(--pyw-primary);
+}
+
+.pyw-hero-content p {
+    font-size: 1.1rem;
+    color: #bdc3c7;
+    margin-bottom: 20px;
+}
+
+.pyw-user-badge {
+    display: inline-flex;
+    align-items: center;
+    background: rgba(255,255,255,0.1);
+    padding: 8px 15px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.pyw-user-badge i {
+    color: var(--pyw-primary);
+    margin-right: 8px;
+}
+
+/* Títulos y Categorías */
+.pyw-section-title {
+    text-align: center;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--pyw-secondary);
+    margin-bottom: 15px;
+    position: relative;
+    letter-spacing: -0.5px;
+}
+
+.pyw-section-title::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 5px;
+    background: linear-gradient(90deg, var(--pyw-primary), var(--pyw-secondary));
+    margin: 15px auto 0;
+    border-radius: 10px;
+}
+
+.pyw-intro-text {
+    text-align: center;
+    max-width: 850px;
+    margin: 0 auto 40px;
+    font-size: 1.1rem;
+    color: var(--home-text-light);
+    line-height: 1.8;
+}
+
+.pyw-categories-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 70px;
+}
+
+.pyw-category-badge {
+    background: var(--home-card-bg);
+    color: var(--home-text);
+    padding: 12px 28px;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: var(--home-shadow-sm);
+    border: 2px solid var(--home-border);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    transition: var(--transition);
+    font-size: 1.05rem;
+}
+
+.pyw-category-badge:hover {
+    background: var(--pyw-primary);
+    color: #ffffff;
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: var(--home-shadow-md);
+    border-color: var(--pyw-primary-dark);
+}
+
+.pyw-category-badge i {
+    color: var(--pyw-primary);
+    font-size: 1.2rem;
+}
+
+.pyw-category-badge:hover i {
+    color: #ffffff;
+}
+
+/* Misión, Visión, Valores */
+.pyw-mvv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-bottom: 70px;
+}
+
+.pyw-mvv-card {
+    background: var(--home-card-bg);
+    padding: 40px 30px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--home-shadow-md);
+    text-align: center;
+    position: relative;
+    transition: var(--transition);
+    overflow: hidden;
+    border: 1px solid var(--home-border);
+}
+
+.pyw-mvv-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background: linear-gradient(90deg, var(--pyw-primary), var(--pyw-secondary));
+    transition: var(--transition);
+}
+
+.pyw-mvv-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--home-shadow-lg);
+}
+
+.pyw-mvv-card:hover::before { height: 10px; }
+
+.pyw-mvv-card i {
+    font-size: 3rem;
+    color: var(--pyw-primary);
+    margin-bottom: 25px;
+    display: inline-block;
+    background: rgba(0, 150, 136, 0.1);
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    border-radius: 50%;
+    transition: var(--transition);
+}
+
+.pyw-mvv-card:hover i {
+    background: var(--pyw-primary);
+    color: #ffffff;
+    transform: rotateY(180deg);
+}
+
+.pyw-mvv-card h3 {
+    font-size: 1.5rem;
+    color: var(--pyw-secondary);
+    margin-bottom: 15px;
+}
+
+.pyw-mvv-card p {
+    color: var(--home-text-light);
+    line-height: 1.7;
+}
+
+/* Tarjetas 3D */
+.pyw-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 70px;
+}
+
+.pyw-card-3d {
+    background: var(--home-card-bg);
+    border-radius: var(--border-radius);
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: var(--home-shadow-md);
+    transition: transform 0.1s linear, box-shadow 0.3s ease;
+    transform-style: preserve-3d;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--home-border);
+}
+
+.pyw-card-3d::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--pyw-primary);
+    transform: scaleX(0);
+    transition: transform 0.4s ease;
+    transform-origin: right;
+}
+
+.pyw-card-3d:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.pyw-card-3d:hover { box-shadow: var(--home-shadow-lg); }
+
+.pyw-icon-wrapper {
+    width: 85px;
+    height: 85px;
+    background: linear-gradient(135deg, rgba(0, 150, 136, 0.1) 0%, rgba(0, 150, 136, 0.2) 100%);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 25px;
+    transition: var(--transition);
+}
+
+.pyw-card-3d:hover .pyw-icon-wrapper {
+    background: var(--pyw-primary);
+    transform: translateZ(30px);
+}
+
+.pyw-card-3d i { font-size: 2.2rem; color: var(--pyw-primary); }
+.pyw-card-3d:hover i { color: #ffffff; }
+
+.pyw-card-3d h3 {
+    font-size: 1.4rem;
+    color: var(--pyw-secondary);
+    margin-bottom: 12px;
+    transform: translateZ(20px);
+}
+
+.pyw-card-3d p {
+    color: var(--home-text-light);
+    transform: translateZ(10px);
+    line-height: 1.6;
+}
+
+/* Tabs */
+.pyw-tabs-container {
+    background: var(--home-card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--home-shadow-md);
+    padding: 40px;
+    margin-bottom: 50px;
+    border: 1px solid var(--home-border);
+}
+
+.pyw-tab-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+}
+
+.pyw-tab-btn {
+    padding: 14px 30px;
+    background: var(--home-bg);
+    color: var(--home-text-light);
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-weight: 600;
+    font-family: inherit;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.pyw-tab-btn:hover {
+    background: rgba(0, 150, 136, 0.1);
+    color: var(--pyw-primary);
+}
+
+.pyw-tab-btn.active {
+    background: var(--pyw-primary);
+    color: #ffffff;
+    box-shadow: 0 8px 20px rgba(0, 150, 136, 0.3);
+    transform: translateY(-2px);
+}
+
+.pyw-tabs-content-wrapper { position: relative; min-height: 250px; }
+
+.pyw-tab-content {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px);
+    transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+}
+
+.pyw-tab-content.active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.pyw-tab-content i.big-icon {
+    font-size: 4.5rem;
+    background: -webkit-linear-gradient(var(--pyw-primary), var(--pyw-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 25px;
+    display: inline-block;
+}
+
+.pyw-tab-content h4 {
+    font-size: 1.8rem;
+    color: var(--pyw-secondary);
+    margin-bottom: 15px;
+}
+
+.pyw-tab-content p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: var(--home-text-light);
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* FAB */
+.pyw-fab-container { position: fixed; bottom: 30px; right: 30px; z-index: 1000; }
+
+.pyw-fab {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: var(--home-card-bg);
+    color: var(--pyw-primary);
+    border: 2px solid var(--pyw-primary);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    font-size: 22px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: var(--transition);
+}
+
+.pyw-fab:hover {
+    background: var(--pyw-primary);
+    color: #ffffff;
+    transform: scale(1.1) translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 150, 136, 0.4);
+}
+
+.pyw-fab::before {
+    content: attr(data-tooltip);
+    position: absolute;
+    right: 70px;
+    background: var(--pyw-secondary);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition);
+    transform: translateX(10px);
+}
+
+.pyw-fab:hover::before { opacity: 1; transform: translateX(0); }
+
+/* Bot Asistente */
+.pyw-bot-container {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 1000;
+    display: flex;
+    align-items: flex-end;
+}
+
+.pyw-bot-img {
+    width: 70px;
+    height: 70px;
+    cursor: pointer;
+    transition: transform 1.5s ease-in-out;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.2));
+}
+
+.pyw-bot-floating { transform: translateY(-12px); }
+
+.pyw-bot-bubble {
+    background: var(--pyw-primary);
+    color: white;
+    padding: 12px 18px;
+    border-radius: 20px;
+    border-bottom-left-radius: 0;
+    margin-left: 15px;
+    margin-bottom: 30px;
+    box-shadow: var(--home-shadow-md);
+    font-size: 0.95rem;
+    max-width: 250px;
+    display: none;
+    font-weight: 600;
+}
+
+.pyw-bot-menu {
+    position: absolute;
+    bottom: 90px;
+    left: 0;
+    background: var(--home-card-bg);
+    border-radius: 12px;
+    box-shadow: var(--home-shadow-lg);
+    padding: 15px;
+    width: 320px;
+    border: 1px solid var(--home-border);
+    transform-origin: bottom left;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(0.8);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.pyw-bot-menu.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+.pyw-bot-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    color: var(--home-text);
+    text-decoration: none;
+    border-radius: 8px;
+    transition: background 0.3s, color 0.3s;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+}
+
+.pyw-bot-option i { width: 25px; text-align: center; color: var(--pyw-secondary); font-size: 1.2rem;}
+.pyw-bot-option:hover { background: rgba(0, 150, 136, 0.1); color: var(--pyw-primary); border-left: 3px solid var(--pyw-primary); }
